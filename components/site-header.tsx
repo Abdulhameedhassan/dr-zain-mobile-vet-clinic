@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { SiteContent } from "@/lib/site";
 import { localePath } from "@/lib/site";
+import { InstallAppButton } from "@/components/install-app-button";
 
 export function SiteHeader({ content }: { content: SiteContent }) {
   const otherLocale = content.locale === "ar" ? "en" : "ar";
@@ -44,6 +45,7 @@ export function SiteHeader({ content }: { content: SiteContent }) {
             <Link className="lang-link" href={switchHref} hrefLang={otherLocale} lang={otherLocale}>
               {switchLabel}
             </Link>
+            <InstallAppButton content={content} className="btn btn-secondary btn-small install-app-btn" />
             <a className="btn btn-primary" href={`${localePath(content.locale, "/contact")}#book`}>
               {content.labels.bookVisit}
             </a>

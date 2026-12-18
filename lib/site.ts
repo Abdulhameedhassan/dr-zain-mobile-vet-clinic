@@ -29,9 +29,14 @@ export type SiteContent = {
     services: string;
     about: string;
     contact: string;
+    articles: string;
     bookVisit: string;
     callNow: string;
     whatsapp: string;
+    installApp: string;
+    installAppReady: string;
+    installAppInstalled: string;
+    installAppIos: string;
     viewServices: string;
     learnMore: string;
     requestVisit: string;
@@ -135,6 +140,17 @@ export type SiteContent = {
     extraServices: { title: string; description: string }[];
     noteLabel: string;
     servicesNote: string;
+    articlesTitle: string;
+    articlesLead: string;
+    readArticle: string;
+    backToArticles: string;
+    noArticles: string;
+    featured: string;
+    minutesRead: string;
+    publishedOn: string;
+    categoryLabel: string;
+    relatedArticles: string;
+    adminTitle: string;
   };
   services: { title: string; description: string; icon: string }[];
   steps: { number: string; title: string; description: string }[];
@@ -142,15 +158,20 @@ export type SiteContent = {
   testimonials: { quote: string; name: string; detail: string }[];
 };
 
-export const siteUrl = "https://www.drzainvetclinic.com";
+const serviceAreasAr =
+  "الإسكندرية: سموحة، الشاطبي، المنتزه، سيدي بشر، العصافرة، ميامي، الرمل، محرم بك، العجمي، برج العرب";
+const serviceAreasEn =
+  "Alexandria: Smouha, El Shatby, El Montaza, Sidi Bishr, El Asafra, Miami, El Raml, Moharam Bek, El Agamy, Borg El Arab";
+const hoursAr = "متاحون 24/7 — اتصل أو راسل عبر واتساب";
+const hoursEn = "Available 24/7 — call or WhatsApp";
 
 const shared = {
-  phone: "{{PHONE_NUMBER}}",
-  phoneHref: "tel:{{PHONE_NUMBER}}",
-  whatsapp: "{{WHATSAPP_NUMBER}}",
-  whatsappHref: "https://wa.me/{{WHATSAPP_NUMBER}}",
-  bookingUrl: "{{BOOKING_URL}}",
-  email: "{{EMAIL_ADDRESS}}",
+  phone: "01033115780",
+  phoneHref: "tel:+201033115780",
+  whatsapp: "01033115780",
+  whatsappHref: "https://wa.me/201033115780",
+  bookingUrl: "",
+  email: "",
 };
 
 export const siteAr: SiteContent = {
@@ -163,19 +184,20 @@ export const siteAr: SiteContent = {
   description:
     "يقدّم د. زين للرعاية البيطرية المتنقلة زيارات بيطرية لطيفة ومهنية في راحة منزلك. توتر أقل لحيوانك الأليف، وراحة أكبر لك.",
   ...shared,
-  serviceAreas: "{{SERVICE_AREAS}}",
-  hours: "{{BUSINESS_HOURS}}",
-  responseTime: "تتوفر زيارات في نفس اليوم أو اليوم التالي (حسب التوفر).",
+  serviceAreas: serviceAreasAr,
+  hours: hoursAr,
+  responseTime: "متاحون على مدار الساعة — زيارات في نفس اليوم حسب التوفر.",
   doctor: {
     name: "د. زين",
-    credentials: "{{DOCTOR_CREDENTIALS}}",
-    experience: "{{YEARS_EXPERIENCE}}",
+    credentials: "طبيب بيطري متنقل — الإسكندرية",
+    experience: "زيارات منزلية للقطط والكلاب",
     bio: "يقدّم د. زين رعاية بيطرية هادئة ومراعية في المكان الذي يشعر فيه الحيوان الأليف بالأمان: المنزل. من الفحوصات الدورية إلى زيارات المرض، يتم التعامل مع كل موعد بصبر وشرح واضح واحترام للحيوان وأسرته. (استبدل هذا النص بالسيرة المعتمدة للدكتور زين.)",
   },
   nav: [
     { href: "/", label: "الرئيسية" },
     { href: "/services", label: "الخدمات" },
     { href: "/about", label: "من نحن" },
+    { href: "/articles", label: "المقالات" },
     { href: "/contact", label: "تواصل معنا" },
   ],
   labels: {
@@ -183,9 +205,14 @@ export const siteAr: SiteContent = {
     services: "الخدمات",
     about: "من نحن",
     contact: "تواصل معنا",
+    articles: "المقالات",
     bookVisit: "احجز زيارة منزلية",
     callNow: "اتصل الآن",
     whatsapp: "واتساب",
+    installApp: "تثبيت التطبيق",
+    installAppReady: "ثبّت التطبيق على جهازك للوصول السريع.",
+    installAppInstalled: "التطبيق مثبت بالفعل على جهازك.",
+    installAppIos: "على iPhone: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».",
     viewServices: "عرض الخدمات",
     learnMore: "اعرف المزيد عن د. زين",
     requestVisit: "اطلب زيارة",
@@ -198,14 +225,14 @@ export const siteAr: SiteContent = {
     call: "اتصال",
     emergencyTitle: "ملاحظة الطوارئ:",
     emergencyText:
-      "هذه خدمة بيطرية متنقلة وليست مستشفى طوارئ على مدار الساعة. إذا كان حيوانك الأليف يواجه صعوبة في التنفس، نزيفًا شديدًا، تسممًا، فقدان وعي، أو أي حالة طارئة، تواصل فورًا مع أقرب مستشفى طوارئ بيطري.",
+      "نحن متاحون للرد والتواصل 24/7. إذا كان حيوانك الأليف يواجه صعوبة في التنفس، نزيفًا شديدًا، تسممًا، أو فقدان وعي، اتصل بنا فورًا للحصول على التوجيه، أو تواصل مع أقرب مستشفى طوارئ بيطري.",
     footerTagline: "رعاية تصل إليك",
     footerPages: "الصفحات",
     footerContact: "التواصل",
     footerArea: "منطقة الخدمة",
     rights: "جميع الحقوق محفوظة.",
     medicalNote: "المعلومات في هذا الموقع عامة ولا تُعد بديلاً عن الفحص البيطري المباشر.",
-    notEmergency: "للحالات الطارئة، تواصل مع أقرب مستشفى طوارئ بيطري يعمل 24/7.",
+    notEmergency: "متاحون 24/7 — للحالات الحرجة اتصل بنا أو تواصل مع أقرب مستشفى طوارئ بيطري.",
     serving: "نخدم",
     contactDetails: "بيانات التواصل",
     wereHere: "نحن هنا لمساعدتك",
@@ -310,6 +337,17 @@ export const siteAr: SiteContent = {
     noteLabel: "ملاحظة:",
     servicesNote:
       "الخدمات المذكورة أمثلة ويجب تأكيدها مع د. زين. بعض الحالات قد تتطلب رعاية في عيادة أو مستشفى طوارئ.",
+    articlesTitle: "مقالات وإرشادات بيطرية",
+    articlesLead: "نصائح عملية من د. زين لرعاية قططك وكلابك في المنزل، بلغة بسيطة وخطوات واضحة.",
+    readArticle: "اقرأ المقال",
+    backToArticles: "العودة للمقالات",
+    noArticles: "لا توجد مقالات منشورة بعد. عد قريبًا لمزيد من الإرشادات.",
+    featured: "مقال مميز",
+    minutesRead: "دقيقة قراءة",
+    publishedOn: "نُشر في",
+    categoryLabel: "التصنيف",
+    relatedArticles: "مقالات ذات صلة",
+    adminTitle: "لوحة نشر المقالات",
   },
   services: [
     { title: "فحوصات الصحة العامة", description: "فحص شامل لمتابعة صحة حيوانك الأليف واكتشاف أي مشكلة مبكرًا.", icon: "🩺" },
@@ -325,7 +363,7 @@ export const siteAr: SiteContent = {
     { number: "3", title: "خطة واضحة", description: "تحصل على إرشادات واضحة وخيارات علاج وخطوات متابعة بسهولة." },
   ],
   faqs: [
-    { question: "ما هي المناطق التي تخدمونها؟", answer: "نخدم حاليًا {{SERVICE_AREAS}}. تواصل معنا للتأكد من أن منطقتك ضمن نطاق الزيارات المنزلية." },
+    { question: "ما هي المناطق التي تخدمونها؟", answer: `نخدم حاليًا ${serviceAreasAr} على مدار الساعة. تواصل معنا للتأكد من أن منطقتك ضمن نطاق الزيارات المنزلية.` },
     { question: "ما الحيوانات التي تعالجونها؟", answer: "نعتني بشكل أساسي بالقطط والكلاب. إذا كان لديك حيوان آخر، تواصل معنا لنتأكد من إمكانية المساعدة. (حدّث هذه الإجابة حسب الأنواع الفعلية.)" },
     { question: "كيف أستعد للزيارة المنزلية؟", answer: "اختر مكانًا هادئًا ومضيئًا وأبقِ حيوانك الأليف قريبًا. جهّز أي تقارير طبية أو أدوية أو أسئلة لديك للاستفادة القصوى من الزيارة." },
     { question: "هل تتعاملون مع الحالات الطارئة؟", answer: "للحالات الطارئة المهددة للحياة، يرجى التواصل فورًا مع أقرب مستشفى طوارئ بيطري يعمل 24/7. إذا لم تكن متأكدًا، اتصل بنا وسنوجهك للرعاية المناسبة." },
@@ -348,19 +386,20 @@ export const siteEn: SiteContent = {
   description:
     "Dr Zain Mobile Vet Clinic provides gentle, professional veterinary visits in the comfort of your home. Less stress for pets, more convenience for you.",
   ...shared,
-  serviceAreas: "{{SERVICE_AREAS}}",
-  hours: "{{BUSINESS_HOURS}}",
-  responseTime: "Same-day and next-day visits available (confirm availability).",
+  serviceAreas: serviceAreasEn,
+  hours: hoursEn,
+  responseTime: "Available 24/7 — same-day visits subject to availability.",
   doctor: {
     name: "Dr. Zain",
-    credentials: "{{DOCTOR_CREDENTIALS}}",
-    experience: "{{YEARS_EXPERIENCE}}",
+    credentials: "Mobile Veterinarian — Alexandria",
+    experience: "Home visits for dogs & cats",
     bio: "Dr. Zain provides calm, thoughtful veterinary care in a pet's favorite place: home. From routine checkups to sick visits, every appointment is handled with patience, clear communication, and respect for both pets and their families. (Replace this with Dr. Zain's verified bio.)",
   },
   nav: [
     { href: "/en", label: "Home" },
     { href: "/en/services", label: "Services" },
     { href: "/en/about", label: "About" },
+    { href: "/en/articles", label: "Articles" },
     { href: "/en/contact", label: "Contact" },
   ],
   labels: {
@@ -368,9 +407,14 @@ export const siteEn: SiteContent = {
     services: "Services",
     about: "About",
     contact: "Contact",
+    articles: "Articles",
     bookVisit: "Book a Home Visit",
     callNow: "Call now",
     whatsapp: "WhatsApp",
+    installApp: "Install app",
+    installAppReady: "Install the app on your device for quick access.",
+    installAppInstalled: "The app is already installed on your device.",
+    installAppIos: "On iPhone: tap Share, then “Add to Home Screen”.",
     viewServices: "View Services",
     learnMore: "Learn more about Dr. Zain",
     requestVisit: "Request a Visit",
@@ -383,14 +427,14 @@ export const siteEn: SiteContent = {
     call: "Call",
     emergencyTitle: "Emergency note:",
     emergencyText:
-      "This is a mobile vet service and not a 24/7 emergency hospital. If your pet has trouble breathing, severe bleeding, collapse, poisoning, or another urgent emergency, contact your nearest emergency animal hospital right away.",
+      "We answer calls 24/7. If your pet has trouble breathing, severe bleeding, collapse, poisoning, or another life-threatening emergency, call us immediately for guidance, or contact your nearest emergency animal hospital right away.",
     footerTagline: "Care that comes to you",
     footerPages: "Pages",
     footerContact: "Contact",
     footerArea: "Service Area",
     rights: "All rights reserved.",
     medicalNote: "Medical information on this site is general and not a substitute for an in-person veterinary exam.",
-    notEmergency: "For emergencies, contact your nearest 24/7 animal hospital.",
+    notEmergency: "Available 24/7 — for critical emergencies call us or your nearest animal hospital.",
     serving: "Serving",
     contactDetails: "Contact details",
     wereHere: "We're here to help",
@@ -496,6 +540,17 @@ export const siteEn: SiteContent = {
     noteLabel: "Note:",
     servicesNote:
       "Services listed are examples and should be confirmed with Dr. Zain. Some conditions may require clinic or emergency hospital care.",
+    articlesTitle: "Veterinary articles & guides",
+    articlesLead: "Practical advice from Dr. Zain on caring for your dogs and cats at home — explained simply, step by step.",
+    readArticle: "Read article",
+    backToArticles: "Back to articles",
+    noArticles: "No articles published yet. Check back soon for more guides.",
+    featured: "Featured article",
+    minutesRead: "min read",
+    publishedOn: "Published",
+    categoryLabel: "Category",
+    relatedArticles: "Related articles",
+    adminTitle: "Articles dashboard",
   },
   services: [
     { title: "Wellness Checkups", description: "Nose-to-tail exams to monitor your pet's health and catch concerns early.", icon: "🩺" },
@@ -511,7 +566,7 @@ export const siteEn: SiteContent = {
     { number: "3", title: "Clear care plan", description: "You get straightforward guidance, treatment options, and next steps for ongoing care." },
   ],
   faqs: [
-    { question: "What areas do you serve?", answer: "We currently serve {{SERVICE_AREAS}}. Contact us to confirm if your location is within our mobile visit range." },
+    { question: "What areas do you serve?", answer: `We currently serve ${serviceAreasEn} around the clock. Contact us to confirm if your location is within our mobile visit range.` },
     { question: "What pets do you treat?", answer: "We primarily care for dogs and cats. Please reach out if you have another type of pet so we can confirm how we can help. (Update with actual species treated.)" },
     { question: "How do I prepare for a home visit?", answer: "Choose a quiet, well-lit space and keep your pet nearby. Have any medical records, medications, or questions ready so we can make the most of the visit." },
     { question: "Do you handle emergencies?", answer: "For life-threatening emergencies, please contact your nearest 24/7 emergency animal hospital immediately. If you're unsure, call us and we'll help guide you to the right level of care." },

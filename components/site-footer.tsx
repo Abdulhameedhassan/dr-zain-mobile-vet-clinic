@@ -48,9 +48,11 @@ export function SiteFooter({ content }: { content: SiteContent }) {
                   {c.labels.whatsapp}: {c.whatsapp}
                 </a>
               </li>
-              <li>
-                <span>{c.email}</span>
-              </li>
+              {c.email ? (
+                <li>
+                  <a href={`mailto:${c.email}`}>{c.email}</a>
+                </li>
+              ) : null}
             </ul>
           </div>
 
@@ -74,6 +76,9 @@ export function SiteFooter({ content }: { content: SiteContent }) {
           <p>© {new Date().getFullYear()} {c.name}. {c.labels.rights}</p>
           <p>
             <span>{c.labels.medicalNote}</span>
+          </p>
+          <p>
+            <Link href="/admin/articles">{c.labels.adminTitle}</Link>
           </p>
         </div>
       </div>
