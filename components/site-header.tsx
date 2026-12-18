@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { SiteContent } from "@/lib/site";
 import { localePath } from "@/lib/site";
 import { InstallAppButton } from "@/components/install-app-button";
+import { MobileNav } from "@/components/mobile-nav";
 
 export function SiteHeader({ content }: { content: SiteContent }) {
   const otherLocale = content.locale === "ar" ? "en" : "ar";
@@ -51,6 +52,13 @@ export function SiteHeader({ content }: { content: SiteContent }) {
             </a>
           </div>
         </nav>
+
+        <div className="mobile-header-actions">
+          <Link className="lang-link" href={switchHref} hrefLang={otherLocale} lang={otherLocale}>
+            {switchLabel}
+          </Link>
+          <MobileNav content={content} />
+        </div>
       </div>
     </header>
   );

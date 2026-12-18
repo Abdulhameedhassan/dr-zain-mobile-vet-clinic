@@ -37,6 +37,7 @@ export type SiteContent = {
     installAppReady: string;
     installAppInstalled: string;
     installAppIos: string;
+    menu: string;
     viewServices: string;
     learnMore: string;
     requestVisit: string;
@@ -213,6 +214,7 @@ export const siteAr: SiteContent = {
     installAppReady: "ثبّت التطبيق على جهازك للوصول السريع.",
     installAppInstalled: "التطبيق مثبت بالفعل على جهازك.",
     installAppIos: "على iPhone: اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية».",
+    menu: "القائمة",
     viewServices: "عرض الخدمات",
     learnMore: "اعرف المزيد عن د. زين",
     requestVisit: "اطلب زيارة",
@@ -415,6 +417,7 @@ export const siteEn: SiteContent = {
     installAppReady: "Install the app on your device for quick access.",
     installAppInstalled: "The app is already installed on your device.",
     installAppIos: "On iPhone: tap Share, then “Add to Home Screen”.",
+    menu: "Menu",
     viewServices: "View Services",
     learnMore: "Learn more about Dr. Zain",
     requestVisit: "Request a Visit",

@@ -42,15 +42,13 @@ export function InstallAppButton({
   }, []);
 
   const onClick = async () => {
-    if (installed) {
-      window.alert(content.labels.installAppInstalled);
-      return;
-    }
+    if (installed) return;
 
     if (deferred) {
       await deferred.prompt();
       try {
-        await deferred.userChoice;
+        const choice = await deferred.userChoice;
+        if (choice.outcome === "accepted") setInstalled(true);
       } catch {
         // ignore
       }
@@ -66,6 +64,8 @@ export function InstallAppButton({
 
     window.alert(content.labels.installAppReady);
   };
+
+  if (installed) return null;
 
   return (
     <button type="button" className={className} onClick={onClick} aria-label={content.labels.installApp}>
