@@ -39,6 +39,9 @@ export const metadata: Metadata = {
   authors: [{ name: siteAr.doctor.name }],
   creator: siteAr.doctor.name,
   publisher: siteAr.name,
+  verification: {
+    google: "SOdLpfLl9M4MKmEQzt1p3tVql7swCe1yDUmRHaf-h8E",
+  },
   robots: {
     index: true,
     follow: true,
