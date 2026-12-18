@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Source_Serif_4, Cairo } from "next/font/google";
 import "./globals.css";
 import { siteAr } from "@/lib/site";
-import { getClinicSchema, getWebsiteSchema } from "@/lib/seo";
+import { getClinicSchema, getOrganizationSchema, getPersonSchema, getWebsiteSchema } from "@/lib/seo";
 import { PwaRegister } from "@/components/pwa-register";
 
 const body = Manrope({
@@ -85,6 +85,8 @@ export default function RootLayout({
 }>) {
   const clinicSchema = getClinicSchema(siteAr);
   const websiteSchema = getWebsiteSchema(siteAr);
+  const organizationSchema = getOrganizationSchema(siteAr);
+  const personSchema = getPersonSchema(siteAr);
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <body className={`${body.variable} ${heading.variable} ${arabic.variable}`}>
@@ -97,6 +99,14 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
       </body>
     </html>

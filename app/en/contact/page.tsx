@@ -6,8 +6,7 @@ import { SeoSchema } from "@/components/seo-schema";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ContactPageContent } from "@/components/pages/contact-page";
-import { buildMetadata } from "@/lib/seo";
-import { getPaths, getBreadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, getPaths, getBreadcrumbSchema, getWebPageSchema, getContactSchema, getFaqSchema } from "@/lib/seo";
 import { siteEn } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata(
@@ -22,10 +21,13 @@ export default function ContactEn() {
   const currentPath = paths.currentPath("en");
 
   const schema = [
+    getWebPageSchema(siteEn, "/en/contact", siteEn.labels.contact, "Contact Dr. Zain for 24/7 mobile vet booking in Alexandria."),
     getBreadcrumbSchema([
       { name: siteEn.labels.home, path: "/en" },
       { name: siteEn.labels.contact, path: "/en/contact" },
     ]),
+    getContactSchema(siteEn),
+    getFaqSchema(siteEn),
   ];
   return (
     <>

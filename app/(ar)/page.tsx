@@ -6,8 +6,7 @@ import { SeoSchema } from "@/components/seo-schema";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { HomePageContent } from "@/components/pages/home-page";
-import { buildMetadata } from "@/lib/seo";
-import { getPaths, getBreadcrumbSchema, getServicesSchema, getFaqSchema } from "@/lib/seo";
+import { buildMetadata, getPaths, getBreadcrumbSchema, getServicesSchema, getFaqSchema, getWebPageSchema, getHowToSchema } from "@/lib/seo";
 import { siteAr } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata(
@@ -22,9 +21,11 @@ export default function Home() {
   const currentPath = paths.currentPath("ar");
 
   const schema = [
+    getWebPageSchema(siteAr, "/", siteAr.name, siteAr.description),
     getBreadcrumbSchema([{ name: siteAr.labels.home, path: "/" }]),
     getServicesSchema(siteAr),
     getFaqSchema(siteAr),
+    getHowToSchema(siteAr),
   ];
   return (
     <>

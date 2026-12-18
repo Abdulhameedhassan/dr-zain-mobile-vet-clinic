@@ -6,8 +6,7 @@ import { SeoSchema } from "@/components/seo-schema";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ServicesPageContent } from "@/components/pages/services-page";
-import { buildMetadata } from "@/lib/seo";
-import { getPaths, getBreadcrumbSchema, getServicesSchema } from "@/lib/seo";
+import { buildMetadata, getPaths, getBreadcrumbSchema, getServicesSchema, getWebPageSchema, getHowToSchema, getFaqSchema } from "@/lib/seo";
 import { siteAr } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata(
@@ -22,11 +21,14 @@ export default function ServicesPage() {
   const currentPath = paths.currentPath("ar");
 
   const schema = [
+    getWebPageSchema(siteAr, "/services", siteAr.labels.services, "خدمات العيادة البيطرية المتنقلة في الإسكندرية."),
     getBreadcrumbSchema([
       { name: siteAr.labels.home, path: "/" },
       { name: siteAr.labels.services, path: "/services" },
     ]),
     getServicesSchema(siteAr),
+    getHowToSchema(siteAr),
+    getFaqSchema(siteAr),
   ];
   return (
     <>

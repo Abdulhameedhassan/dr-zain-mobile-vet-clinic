@@ -6,8 +6,7 @@ import { SeoSchema } from "@/components/seo-schema";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ServicesPageContent } from "@/components/pages/services-page";
-import { buildMetadata } from "@/lib/seo";
-import { getPaths, getBreadcrumbSchema, getServicesSchema } from "@/lib/seo";
+import { buildMetadata, getPaths, getBreadcrumbSchema, getServicesSchema, getWebPageSchema, getHowToSchema, getFaqSchema } from "@/lib/seo";
 import { siteEn } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata(
@@ -22,11 +21,14 @@ export default function ServicesEn() {
   const currentPath = paths.currentPath("en");
 
   const schema = [
+    getWebPageSchema(siteEn, "/en/services", siteEn.labels.services, "Mobile veterinary services in Alexandria."),
     getBreadcrumbSchema([
       { name: siteEn.labels.home, path: "/en" },
       { name: siteEn.labels.services, path: "/en/services" },
     ]),
     getServicesSchema(siteEn),
+    getHowToSchema(siteEn),
+    getFaqSchema(siteEn),
   ];
   return (
     <>

@@ -6,8 +6,7 @@ import { SeoSchema } from "@/components/seo-schema";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { AboutPageContent } from "@/components/pages/about-page";
-import { buildMetadata } from "@/lib/seo";
-import { getPaths, getBreadcrumbSchema } from "@/lib/seo";
+import { buildMetadata, getPaths, getBreadcrumbSchema, getWebPageSchema, getPersonSchema } from "@/lib/seo";
 import { siteAr } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata(
@@ -22,10 +21,12 @@ export default function AboutPage() {
   const currentPath = paths.currentPath("ar");
 
   const schema = [
+    getWebPageSchema(siteAr, "/about", siteAr.labels.about, siteAr.doctor.bio),
     getBreadcrumbSchema([
       { name: siteAr.labels.home, path: "/" },
       { name: siteAr.labels.about, path: "/about" },
     ]),
+    getPersonSchema(siteAr),
   ];
   return (
     <>
