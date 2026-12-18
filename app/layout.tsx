@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Manrope, Source_Serif_4, Cairo } from "next/font/google";
 import "./globals.css";
-import { siteAr, siteUrl } from "@/lib/site";
+import { siteAr } from "@/lib/site";
 import { getClinicSchema, getWebsiteSchema } from "@/lib/seo";
 import { PwaRegister } from "@/components/pwa-register";
 
@@ -21,7 +21,6 @@ const arabic = Cairo({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
   title: {
     default: `${siteAr.name} | ${siteAr.tagline}`,
     template: `%s | ${siteAr.name}`,
@@ -37,17 +36,9 @@ export const metadata: Metadata = {
     "mobile vet",
     "veterinary clinic",
   ],
-  authors: [{ name: siteAr.doctor.name, url: siteUrl }],
+  authors: [{ name: siteAr.doctor.name }],
   creator: siteAr.doctor.name,
   publisher: siteAr.name,
-  alternates: {
-    canonical: `${siteUrl}/`,
-    languages: {
-      "ar-SA": `${siteUrl}/`,
-      en: `${siteUrl}/en`,
-      "x-default": `${siteUrl}/`,
-    },
-  },
   robots: {
     index: true,
     follow: true,
@@ -69,12 +60,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteAr.name,
     description: siteAr.description,
-    url: siteUrl,
     type: "website",
     locale: "ar_SA",
     alternateLocale: ["en_US"],
     siteName: siteAr.name,
-    images: [{ url: "/images/clinic-photo.jpeg", width: 1254, height: 1254, alt: siteAr.name }],
+    images: [{ url: "/images/clinic-photo.jpeg", alt: siteAr.name }],
   },
   twitter: {
     card: "summary_large_image",

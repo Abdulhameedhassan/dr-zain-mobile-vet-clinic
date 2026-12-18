@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { LocaleHtml } from "@/components/locale-html";
 import { MobileCtaBar } from "@/components/mobile-cta-bar";
+import { SelfCanonical } from "@/components/self-canonical";
 import { SeoSchema } from "@/components/seo-schema";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { HomePageContent } from "@/components/pages/home-page";
-import { buildMetadata, getBreadcrumbSchema, getFaqSchema, getServicesSchema } from "@/lib/seo";
+import { buildMetadata } from "@/lib/seo";
+import { getPaths, getBreadcrumbSchema, getServicesSchema, getFaqSchema } from "@/lib/seo";
 import { siteAr } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata(
@@ -16,6 +18,9 @@ export const metadata: Metadata = buildMetadata(
 );
 
 export default function Home() {
+  const paths = getPaths("home");
+  const currentPath = paths.currentPath("ar");
+
   const schema = [
     getBreadcrumbSchema([{ name: siteAr.labels.home, path: "/" }]),
     getServicesSchema(siteAr),
@@ -23,6 +28,7 @@ export default function Home() {
   ];
   return (
     <>
+      <SelfCanonical currentPath={currentPath} arPath={paths.arPath} enPath={paths.enPath} />
       <LocaleHtml lang="ar" dir="rtl" />
       <SiteHeader content={siteAr} />
       <main>

@@ -142,8 +142,6 @@ export type SiteContent = {
   testimonials: { quote: string; name: string; detail: string }[];
 };
 
-export const siteUrl = "https://www.drzainvetclinic.com";
-
 const shared = {
   phone: "{{PHONE_NUMBER}}",
   phoneHref: "tel:{{PHONE_NUMBER}}",

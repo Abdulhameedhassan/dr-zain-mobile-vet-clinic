@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteUrl, type SiteContent } from "@/lib/site";
+import type { SiteContent } from "@/lib/site";
 
 type PageKey = "home" | "services" | "about" | "contact";
 
@@ -14,29 +14,30 @@ export function pagePath(locale: "ar" | "en", page: PageKey) {
   return pathMap[page][locale];
 }
 
-export function absoluteUrl(path: string) {
-  return new URL(path, siteUrl).toString();
+export function getPaths(page: PageKey) {
+  return {
+    currentPath: (locale: "ar" | "en") => pathMap[page][locale],
+    arPath: pathMap[page].ar,
+    enPath: pathMap[page].en,
+  };
 }
 
 export function buildMetadata(content: SiteContent, page: PageKey, title: string, description: string): Metadata {
-  const arPath = pathMap[page].ar;
-  const enPath = pathMap[page].en;
-  const currentPath = content.locale === "ar" ? arPath : enPath;
-  const url = absoluteUrl(currentPath);
+  const paths = pathMap[page];
 
   return {
-    metadataBase: new URL(siteUrl),
     title,
     description,
-    alternates: {
-      canonical: absoluteUrl(currentPath),
-      languages: {
-        "ar-SA": absoluteUrl(arPath),
-        en: absoluteUrl(enPath),
-        "x-default": absoluteUrl(arPath),
-      },
-    },
-    authors: [{ name: content.doctor.name, url: siteUrl }],
+    applicationName: content.name,
+    manifest: "/manifest.webmanifest",
+    keywords: [
+      "طبيب بيطري متنقل",
+      "زيارة بيطرية منزلية",
+      "رعاية حيوانات أليفة",
+      "mobile vet",
+      "veterinary clinic",
+    ],
+    authors: [{ name: content.doctor.name }],
     creator: content.doctor.name,
     publisher: content.name,
     robots: {
@@ -47,12 +48,11 @@ export function buildMetadata(content: SiteContent, page: PageKey, title: string
     openGraph: {
       title,
       description,
-      url,
       siteName: content.name,
       locale: content.locale === "ar" ? "ar_SA" : "en_US",
       alternateLocale: content.locale === "ar" ? ["en_US"] : ["ar_SA"],
       type: "website",
-      images: [{ url: "/images/clinic-photo.jpeg", width: 1254, height: 1254, alt: content.name }],
+      images: [{ url: "/images/clinic-photo.jpeg", alt: content.name }],
     },
     twitter: {
       card: "summary_large_image",
@@ -64,10 +64,10 @@ export function buildMetadata(content: SiteContent, page: PageKey, title: string
 }
 
 function clinicId() {
-  return `${siteUrl}/#clinic`;
+  return "/#clinic";
 }
 function websiteId() {
-  return `${siteUrl}/#website`;
+  return "/#website";
 }
 
 export function getClinicSchema(content: SiteContent) {
@@ -78,9 +78,9 @@ export function getClinicSchema(content: SiteContent) {
     name: content.name,
     alternateName: content.shortName,
     description: content.description,
-    url: siteUrl,
-    image: absoluteUrl("/images/clinic-photo.jpeg"),
-    logo: absoluteUrl("/images/logo.jpeg"),
+    url: "/",
+    image: "/images/clinic-photo.jpeg",
+    logo: "/images/logo.jpeg",
     telephone: content.phone,
     email: content.email,
     areaServed: content.serviceAreas,
@@ -108,7 +108,7 @@ export function getWebsiteSchema(content: SiteContent) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": websiteId(),
-    url: siteUrl,
+    url: "/",
     name: content.name,
     description: content.description,
     inLanguage: content.locale === "ar" ? "ar" : "en",
@@ -124,7 +124,7 @@ export function getBreadcrumbSchema(items: { name: string; path: string }[]) {
       "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: absoluteUrl(item.path),
+      item: item.path,
     })),
   };
 }
@@ -146,7 +146,7 @@ export function getServicesSchema(content: SiteContent) {
         serviceType: "Veterinary Care",
         availableChannel: {
           "@type": "ServiceChannel",
-          serviceUrl: absoluteUrl(content.locale === "ar" ? "/contact" : "/en/contact"),
+          serviceUrl: content.locale === "ar" ? "/contact" : "/en/contact",
           availableLanguage: ["ar", "en"],
         },
       },
