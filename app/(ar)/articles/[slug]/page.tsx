@@ -104,11 +104,6 @@ export default async function ArticleDetailPage({ params }: Props) {
                   </div>
                 ) : null}
               </div>
-              <div className="aside-card">
-                <h3>{siteAr.labels.adminTitle}</h3>
-                <p>يمكنك إضافة مقال جديد أو تعديل المقالات من لوحة النشر.</p>
-                <p style={{ marginTop: "0.75rem" }}><Link href="/admin/articles">فتح لوحة النشر</Link></p>
-              </div>
             </aside>
           </div>
         </section>

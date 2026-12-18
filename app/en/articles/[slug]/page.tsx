@@ -104,11 +104,6 @@ export default async function ArticleDetailPageEn({ params }: Props) {
                   </div>
                 ) : null}
               </div>
-              <div className="aside-card">
-                <h3>{siteEn.labels.adminTitle}</h3>
-                <p>You can add or edit posts from the articles dashboard.</p>
-                <p style={{ marginTop: "0.75rem" }}><Link href="/admin/articles">Open dashboard</Link></p>
-              </div>
             </aside>
           </div>
         </section>

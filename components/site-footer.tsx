@@ -77,9 +77,6 @@ export function SiteFooter({ content }: { content: SiteContent }) {
           <p>
             <span>{c.labels.medicalNote}</span>
           </p>
-          <p>
-            <Link href="/admin/articles">{c.labels.adminTitle}</Link>
-          </p>
         </div>
       </div>
     </footer>

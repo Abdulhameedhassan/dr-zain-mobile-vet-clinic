@@ -1,16 +1,20 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-/** Override this in production with the ADMIN_PASSWORD environment variable. */
-const DEFAULT_PASSWORD = "zain-vet-2026";
-
+/** No default password is stored in the source code. Set ADMIN_PASSWORD on the host. */
 export function getAdminPassword() {
-  return process.env.ADMIN_PASSWORD || DEFAULT_PASSWORD;
+  return process.env.ADMIN_PASSWORD?.trim() || "";
 }
 
 export function isAdminRequest(request: NextRequest) {
-  return request.headers.get("x-admin-password") === getAdminPassword();
+  const expected = getAdminPassword();
+  if (!expected) return false;
+  return request.headers.get("x-admin-password") === expected;
 }
 
 export function unauthorizedResponse() {
-  return NextResponse.json({ error: "Invalid admin password" }, { status: 401 });
+  const configured = Boolean(getAdminPassword());
+  return NextResponse.json(
+    { error: configured ? "Invalid admin password" : "Admin access is not configured" },
+    { status: 401 }
+  );
 }

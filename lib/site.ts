@@ -151,7 +151,6 @@ export type SiteContent = {
     publishedOn: string;
     categoryLabel: string;
     relatedArticles: string;
-    adminTitle: string;
   };
   services: { title: string; description: string; icon: string }[];
   steps: { number: string; title: string; description: string }[];
@@ -349,7 +348,6 @@ export const siteAr: SiteContent = {
     publishedOn: "نُشر في",
     categoryLabel: "التصنيف",
     relatedArticles: "مقالات ذات صلة",
-    adminTitle: "لوحة نشر المقالات",
   },
   services: [
     { title: "فحوصات الصحة العامة", description: "فحص شامل لمتابعة صحة حيوانك الأليف واكتشاف أي مشكلة مبكرًا.", icon: "🩺" },
@@ -553,7 +551,6 @@ export const siteEn: SiteContent = {
     publishedOn: "Published",
     categoryLabel: "Category",
     relatedArticles: "Related articles",
-    adminTitle: "Articles dashboard",
   },
   services: [
     { title: "Wellness Checkups", description: "Nose-to-tail exams to monitor your pet's health and catch concerns early.", icon: "🩺" },

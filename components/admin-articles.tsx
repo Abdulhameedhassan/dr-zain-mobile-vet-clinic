@@ -181,8 +181,7 @@ export function AdminArticles() {
             <div className="admin-form" style={{ maxWidth: 420 }}>
               <div className="field">
                 <label htmlFor="admin-pass">كلمة مرور اللوحة</label>
-                <input id="admin-pass" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="ADMIN_PASSWORD" />
-                <span className="field-hint">الافتراضي محليًا: <code>zain-vet-2026</code> (غيّره عبر متغير البيئة <code>ADMIN_PASSWORD</code>).</span>
+                <input id="admin-pass" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" autoComplete="current-password" />
               </div>
               <div className="admin-actions">
                 <button className="btn btn-primary" onClick={() => void load()} disabled={loading || !password}>
