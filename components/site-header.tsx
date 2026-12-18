@@ -54,6 +54,7 @@ export function SiteHeader({ content }: { content: SiteContent }) {
         </nav>
 
         <div className="mobile-header-actions">
+          <InstallAppButton content={content} className="btn btn-secondary btn-small install-app-btn" />
           <Link className="lang-link" href={switchHref} hrefLang={otherLocale} lang={otherLocale}>
             {switchLabel}
           </Link>

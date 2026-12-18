@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/lib/site";
-import { InstallAppButton } from "@/components/install-app-button";
 
 export function MobileNav({ content }: { content: SiteContent }) {
   const [open, setOpen] = useState(false);
@@ -53,9 +52,6 @@ export function MobileNav({ content }: { content: SiteContent }) {
               </li>
             ))}
           </ul>
-          <div className="mobile-menu-actions">
-            <InstallAppButton content={content} className="btn btn-secondary btn-block" />
-          </div>
         </div>
       ) : null}
     </div>

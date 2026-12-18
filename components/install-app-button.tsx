@@ -17,24 +17,33 @@ export function InstallAppButton({
 }) {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const standalone =
+    setMounted(true);
+    const isStandalone =
       window.matchMedia("(display-mode: standalone)").matches ||
-      (navigator as unknown as { standalone?: boolean }).standalone === true;
-    if (standalone) setInstalled(true);
+      (navigator as unknown as { standalone?: boolean }).standalone === true ||
+      window.matchMedia("(display-mode: window-controls-overlay)").matches;
+
+    if (isStandalone || localStorage.getItem("pwa_installed") === "true") {
+      setInstalled(true);
+    }
 
     const onBeforeInstall = (e: Event) => {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
     };
+
     const onInstalled = () => {
       setInstalled(true);
       setDeferred(null);
+      localStorage.setItem("pwa_installed", "true");
     };
 
     window.addEventListener("beforeinstallprompt", onBeforeInstall);
     window.addEventListener("appinstalled", onInstalled);
+
     return () => {
       window.removeEventListener("beforeinstallprompt", onBeforeInstall);
       window.removeEventListener("appinstalled", onInstalled);
@@ -45,12 +54,15 @@ export function InstallAppButton({
     if (installed) return;
 
     if (deferred) {
-      await deferred.prompt();
       try {
+        await deferred.prompt();
         const choice = await deferred.userChoice;
-        if (choice.outcome === "accepted") setInstalled(true);
+        if (choice.outcome === "accepted") {
+          setInstalled(true);
+          localStorage.setItem("pwa_installed", "true");
+        }
       } catch {
-        // ignore
+        // fallback
       }
       setDeferred(null);
       return;
@@ -65,7 +77,8 @@ export function InstallAppButton({
     window.alert(content.labels.installAppReady);
   };
 
-  if (installed) return null;
+  // Do not render until mounted to avoid hydration mismatch, and hide if already installed.
+  if (!mounted || installed) return null;
 
   return (
     <button type="button" className={className} onClick={onClick} aria-label={content.labels.installApp}>
