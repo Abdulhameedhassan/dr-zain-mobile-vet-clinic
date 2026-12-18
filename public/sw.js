@@ -1,4 +1,4 @@
-const CACHE_NAME = "dr-zain-vet-clinic-v1";
+const CACHE_NAME = "dr-zain-vet-clinic-v2";
 const OFFLINE_URL = "/offline";
 const PRECACHE = [
   "/",
