@@ -1,17 +1,33 @@
 import { promises as fs } from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { seedArticles, type Article } from "@/lib/articles";
 import type { Locale } from "@/lib/site";
 
-const dataDir = path.join(process.cwd(), "data");
+/**
+ * On Vercel/serverless the project directory is read-only, so we use the
+ * writable temp directory. Data there lasts only for the lifetime of the
+ * serverless instance; seed articles are always available as a safe fallback.
+ */
+const isServerless = Boolean(process.env.VERCEL) || Boolean(process.env.NETLIFY);
+const dataDir = isServerless
+  ? path.join(os.tmpdir(), "dr-zain-articles")
+  : path.join(process.cwd(), "data");
 const dataFile = path.join(dataDir, "articles.json");
 
 async function ensureStore() {
   try {
     await fs.access(dataFile);
+    return;
   } catch {
+    // create below
+  }
+
+  try {
     await fs.mkdir(dataDir, { recursive: true });
     await fs.writeFile(dataFile, JSON.stringify(seedArticles, null, 2), "utf8");
+  } catch {
+    // Read-only host: fall back to the in-memory seed articles.
   }
 }
 
@@ -20,10 +36,11 @@ export async function readArticles(): Promise<Article[]> {
   try {
     const raw = await fs.readFile(dataFile, "utf8");
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as Article[]) : seedArticles;
+    if (Array.isArray(parsed)) return parsed as Article[];
   } catch {
-    return seedArticles;
+    // ignore and use seeds
   }
+  return seedArticles;
 }
 
 export async function writeArticles(articles: Article[]) {
