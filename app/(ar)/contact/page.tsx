@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { LocaleHtml } from "@/components/locale-html";
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
+import { SeoSchema } from "@/components/seo-schema";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { ContactPageContent } from "@/components/pages/contact-page";
+import { buildMetadata, getBreadcrumbSchema } from "@/lib/seo";
+import { siteAr } from "@/lib/site";
+
+export const metadata: Metadata = buildMetadata(
+  siteAr,
+  "contact",
+  "تواصل واحجز زيارة",
+  "تواصل مع عيادة د. زين البيطرية المتنقلة لحجز زيارة منزلية. اتصل أو راسلنا عبر واتساب أو أرسل طلب حجز."
+);
+
+export default function ContactPage() {
+  const schema = [
+    getBreadcrumbSchema([
+      { name: siteAr.labels.home, path: "/" },
+      { name: siteAr.labels.contact, path: "/contact" },
+    ]),
+  ];
+  return (
+    <>
+      <LocaleHtml lang="ar" dir="rtl" />
+      <SiteHeader content={siteAr} />
+      <main>
+        <ContactPageContent content={siteAr} />
+      </main>
+      <SiteFooter content={siteAr} />
+      <MobileCtaBar content={siteAr} />
+      <SeoSchema data={schema} />
+    </>
+  );
+}

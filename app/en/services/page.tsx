@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { LocaleHtml } from "@/components/locale-html";
+import { MobileCtaBar } from "@/components/mobile-cta-bar";
+import { SeoSchema } from "@/components/seo-schema";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { ServicesPageContent } from "@/components/pages/services-page";
+import { buildMetadata, getBreadcrumbSchema, getServicesSchema } from "@/lib/seo";
+import { siteEn } from "@/lib/site";
+
+export const metadata: Metadata = buildMetadata(
+  siteEn,
+  "services",
+  "Services",
+  "Explore mobile veterinary services from Dr Zain Mobile Vet Clinic, including wellness exams, vaccinations, sick visits, and home-based pet care."
+);
+
+export default function ServicesEn() {
+  const schema = [
+    getBreadcrumbSchema([
+      { name: siteEn.labels.home, path: "/en" },
+      { name: siteEn.labels.services, path: "/en/services" },
+    ]),
+    getServicesSchema(siteEn),
+  ];
+  return (
+    <>
+      <LocaleHtml lang="en" dir="ltr" />
+      <SiteHeader content={siteEn} />
+      <main>
+        <ServicesPageContent content={siteEn} />
+      </main>
+      <SiteFooter content={siteEn} />
+      <MobileCtaBar content={siteEn} />
+      <SeoSchema data={schema} />
+    </>
+  );
+}
