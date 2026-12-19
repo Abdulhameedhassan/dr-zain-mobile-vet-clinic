@@ -54,6 +54,7 @@ export function AdminArticles() {
   const [draft, setDraft] = useState<Draft>(emptyDraft());
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<{ kind: "ok" | "err" | ""; text: string }>({ kind: "", text: "" });
+  const [cacheStatus, setCacheStatus] = useState("");
 
   useEffect(() => {
     const saved = sessionStorage.getItem("admin_password") || "";
@@ -154,6 +155,26 @@ export function AdminArticles() {
     }
   }
 
+  async function clearAppCache() {
+    if (!confirm("سيتم مسح كاش المتصفح/التطبيق وإعادة تحميل الصفحة. متابعة؟")) return;
+
+    setCacheStatus("جارٍ مسح الكاش...");
+    try {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((key) => caches.delete(key)));
+      }
+      if ("serviceWorker" in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((registration) => registration.unregister()));
+      }
+      setCacheStatus("تم مسح الكاش ✅ جارٍ إعادة التحميل...");
+      setTimeout(() => window.location.reload(), 700);
+    } catch {
+      setCacheStatus("تعذر مسح الكاش. جرّب من إعدادات المتصفح.");
+    }
+  }
+
   const sorted = useMemo(
     () => [...articles].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)),
     [articles]
@@ -193,6 +214,19 @@ export function AdminArticles() {
           </div>
         ) : (
           <>
+            <div className="admin-panel">
+              <h2>أدوات الكاش</h2>
+              <p style={{ color: "var(--muted)", marginBottom: "0.9rem" }}>
+                استخدم هذا الزر لو التطبيق بيعرض نسخة قديمة من الموقع أو من لوحة التحكم. سيتم مسح كاش هذا الجهاز فقط، ثم إعادة تحميل الصفحة.
+              </p>
+              <div className="admin-actions">
+                <button className="btn btn-secondary" type="button" onClick={() => void clearAppCache()}>
+                  مسح كاش التطبيق
+                </button>
+                {cacheStatus ? <span className="status-msg ok">{cacheStatus}</span> : null}
+              </div>
+            </div>
+
             <div className="admin-panel">
               <h2>{draft.id ? "تعديل مقال" : "مقال جديد"}</h2>
               <div className="admin-form">
