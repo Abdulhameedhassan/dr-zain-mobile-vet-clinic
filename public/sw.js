@@ -1,4 +1,4 @@
-const CACHE_NAME = "dr-zain-vet-clinic-v2";
+const CACHE_NAME = "dr-zain-vet-clinic-v3";
 const OFFLINE_URL = "/offline";
 const PRECACHE = [
   "/",
@@ -29,6 +29,9 @@ self.addEventListener("fetch", (event) => {
 
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) return;
+
+  // Never cache API responses (especially the password-protected admin API).
+  if (requestUrl.pathname.startsWith("/api/")) return;
 
   // Navigation requests: network first, fallback to cache/offline page
   if (event.request.mode === "navigate") {

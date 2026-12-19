@@ -68,7 +68,7 @@ export function AdminArticles() {
     setLoading(true);
     setStatus({ kind: "", text: "" });
     try {
-      const res = await fetch("/api/articles?admin=1", {
+      const res = await fetch(`/api/articles?admin=1&t=${Date.now()}`, {
         headers: { "x-admin-password": pass },
         cache: "no-store",
       });

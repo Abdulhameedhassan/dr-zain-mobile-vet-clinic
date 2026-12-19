@@ -19,7 +19,10 @@ export async function GET(request: NextRequest) {
           article.status === "published" && (!locale || article.locale === locale)
       );
 
-  return NextResponse.json({ articles: filtered });
+  return NextResponse.json(
+    { articles: filtered },
+    { headers: { "Cache-Control": "no-store, max-age=0" } }
+  );
 }
 
 export async function POST(request: NextRequest) {

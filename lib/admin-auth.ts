@@ -36,6 +36,6 @@ export function unauthorizedResponse() {
         ? "كلمة المرور غير صحيحة"
         : "لوحة التحكم غير متاحة لعدم إعداد كلمة المرور (ADMIN_PASSWORD)",
     },
-    { status: 401 }
+    { status: 401, headers: { "Cache-Control": "no-store, max-age=0" } }
   );
 }
